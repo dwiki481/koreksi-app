@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Exam {
+  id          String       @id @default(cuid())
+  title       String
+  subject     String
+  className   String
+  answerKey   Json         // Format: [{ number: 1, answer: "A", points: 10, type: "pg" | "isian" }]
+  totalPoints Int          @default(100)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  submissions Submission[]
+
+  @@index([createdAt])
+}
+
+model Submission {
+  id           String   @id @default(cuid())
+  examId       String
+  exam         Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  studentName  String
+  studentId    String?
+  score        Float
+  maxScore     Float
+  percentage   Float
+  details      Json     // Format: [{ number: 1, studentAnswer: "B", correctAnswer: "A", isCorrect: false, earnedPoints: 0, feedback: "..." }]
+  aiNotes      String?
+  createdAt    DateTime @default(now())
+
+  @@index([examId])
+}
