@@ -2,7 +2,7 @@
   "name": "koreksi-app",
   "version": "0.1.0",
   "private": true,
- "scripts": {
+  "scripts": {
     "dev": "next dev",
     "build": "DATABASE_URL=\"postgresql://user:pass@localhost:5432/db\" prisma generate && next build --webpack",
     "start": "next start",

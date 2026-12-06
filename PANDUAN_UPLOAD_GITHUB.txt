@@ -1,0 +1,19 @@
+PANDUAN UPLOAD KE GITHUB & DEPLOY KE VERCEL (KOREKSI-APP)
+================================================================
+
+1. Ekstrak file ZIP ini di komputer Anda.
+2. Buka repository GitHub Anda: https://github.com/dwiki481/koreksi-app
+3. Klik tombol "Add file" -> "Upload files".
+4. Tarik dan lepaskan (drag & drop) file-file berikut dari hasil ekstraksi ke halaman upload GitHub:
+   - package.json
+   - postcss.config.mjs
+   - next.config.ts
+   - Folder "src" (berisi src/app/globals.css)
+5. Klik tombol hijau "Commit changes".
+
+CATATAN PENTING UNTUK HALAMAN DINAMIS (/exams/[id]):
+Karena kode lengkap halaman src/app/exams/[id]/page.tsx ada di repository GitHub Anda, jangan lupa buka file src/app/exams/[id]/page.tsx di GitHub -> klik ikon pensil (Edit) -> tambahkan 1 baris ini tepat di bawah bagian import:
+
+export const dynamic = "force-dynamic";
+
+Lalu klik "Commit changes". Vercel akan otomatis menjalankan ulang build hingga statusnya menjadi Ready (hijau).
