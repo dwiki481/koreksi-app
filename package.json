@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-  "dev": "next dev",
-  "build": "DATABASE_URL=\"postgresql://user:pass@localhost:5432/db\" prisma generate && next build",
-  "start": "next start"
-}
+    "dev": "next dev",
+    "build": "DATABASE_URL=\"postgresql://user:pass@localhost:5432/db\" prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
   "dependencies": {
     "@google/genai": "^3.7.0",
     "@prisma/client": "^6.19.3",
