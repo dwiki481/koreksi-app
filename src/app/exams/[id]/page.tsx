@@ -18,6 +18,7 @@ import {
   Trash2,
 } from "lucide-react";
 
+export const dynamic = "force-dynamic";
 interface GradedItem {
   number: number;
   studentAnswer: string;
